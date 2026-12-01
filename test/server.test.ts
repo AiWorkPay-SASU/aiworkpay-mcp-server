@@ -80,6 +80,7 @@ describe('AIWorkPay MCP server', () => {
       'list_missions',
       'list_transactions',
       'prepare_workforce_handoff',
+      'preview_matching',
       'request_changes',
     ]);
     expect(tools.find((t) => t.name === 'approve_result')?.annotations?.destructiveHint).toBe(true);

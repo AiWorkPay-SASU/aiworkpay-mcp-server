@@ -13,6 +13,8 @@
       "priority": "MEDIUM",
       "deadline": "2020-01-01T00:00:00.000Z",
       "revisionCount": 0,
+      "category": null,
+      "dispatchStatus": "NONE",
       "createdAt": "2026-10-01T08:00:00.000Z",
       "updatedAt": "2026-10-01T09:00:00.000Z",
       "url": "https://app.example/api/missions/msn_contract_1"

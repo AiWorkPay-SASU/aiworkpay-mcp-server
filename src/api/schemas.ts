@@ -27,3 +27,12 @@ export const transactionsSchema = z.object({
   total: z.number().int().nonnegative(),
   transactions: z.array(z.object({ id: z.string(), type: z.literal('AGENT_PAYMENT'), status: z.enum(['PENDING','SUCCEEDED','FAILED']), amount: money, currency: z.string(), missionId: z.string().nullable(), missionStatus: missionStatus.nullable(), refunded: z.boolean(), createdAt: z.string() }).passthrough()),
 });
+
+/** POST /api/missions/match-preview: counts and scores only, never an identity. */
+export const matchPreviewSchema = z.object({
+  available: z.number(),
+  compatible: z.number(),
+  exact: z.number(),
+  topScores: z.array(z.number()),
+  exclusions: z.array(z.object({ reason: z.string(), count: z.number() })),
+}).passthrough();

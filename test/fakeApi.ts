@@ -52,6 +52,9 @@ export class FakeAiworkpayApi {
     }
 
     if (url.pathname === '/api/account' && method === 'GET') return this.account(key);
+    if (url.pathname === '/api/missions/match-preview' && method === 'POST') {
+      return json(200, { available: 3, compatible: 1, exact: 1, topScores: [72], exclusions: [{ reason: 'device smartphone Samsung Galaxy A14 android ≥ 15 required', count: 2 }] });
+    }
     if (url.pathname === '/api/transactions' && method === 'GET') return this.transactions(key, url.searchParams);
 
     const action = url.pathname.match(/^\/api\/missions\/([^/]+)\/(cancel|approve|request-changes)$/);

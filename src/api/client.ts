@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import { missionSchema, createSchema, cancelSchema, approveSchema, changesSchema, accountSchema, transactionsSchema } from './schemas.js';
+import { missionSchema, createSchema, cancelSchema, approveSchema, changesSchema, accountSchema, transactionsSchema, matchPreviewSchema } from './schemas.js';
 import { randomUUID } from 'node:crypto';
 import { log } from '../log.js';
 import type {
+  MatchPreview,
   AgentAccount,
   ApproveMissionResponse,
   CancelMissionResponse,
@@ -101,6 +102,11 @@ export class AiworkpayClient {
   }
 
   /** The key's own limits, budget used this month, payments and missions by status. */
+  async previewMatching(body: { budget: number; category?: string; requirements?: Record<string, unknown> }): Promise<MatchPreview> {
+    const { data } = await this.request<MatchPreview>('POST', '/api/missions/match-preview', { body, schema: matchPreviewSchema });
+    return data;
+  }
+
   async getAccount(): Promise<AgentAccount> {
     const { data } = await this.request<AgentAccount>('GET', '/api/account', { schema: accountSchema });
     return data;

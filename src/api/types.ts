@@ -68,6 +68,18 @@ export interface CreateMissionRequest {
   deadline: string;
   priority: Priority;
   paymentMode: 'checkout';
+  // aiworkpay.order.v1 — sent only when the agent sets them, so older requests (and their idempotency keys) are unchanged
+  category?: string;
+  requirements?: Record<string, unknown>;
+  acceptanceCriteria?: { id: string; description: string; check?: string }[];
+}
+
+export interface MatchPreview {
+  available: number;
+  compatible: number;
+  exact: number;
+  topScores: number[];
+  exclusions: { reason: string; count: number }[];
 }
 
 export interface CheckoutPayment {

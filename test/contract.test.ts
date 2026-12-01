@@ -27,7 +27,7 @@ describe('contract of the MCP server', () => {
     const table = readme.slice(readme.indexOf('## Tools'), readme.indexOf('Statuts exposés'));
     const documented = [...table.matchAll(/^\| `([a-z_]+)` \|/gm)].map((m) => m[1]).sort();
     expect(tools.map((t) => t.name).sort()).toEqual(documented);
-    expect(documented).toHaveLength(13);
+    expect(documented).toHaveLength(14);
   });
 
   it('describes every tool and declares what it can do to the world (annotations)', () => {
@@ -44,7 +44,7 @@ describe('contract of the MCP server', () => {
     expect(destructive).toEqual(['approve_result', 'cancel_mission']); // creating a mission only produces a payment link for a human
     expect(tools.find((t) => t.name === 'create_mission')!.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: false });
     const readOnly = tools.filter((t) => t.annotations?.readOnlyHint).map((t) => t.name).sort();
-    expect(readOnly).toEqual(['get_account', 'get_mission', 'get_mission_result', 'get_mission_status', 'get_proof_file', 'get_workforce_handoff', 'list_missions', 'list_transactions', 'prepare_workforce_handoff'].sort());
+    expect(readOnly).toEqual(['get_account', 'get_mission', 'get_mission_result', 'get_mission_status', 'get_proof_file', 'get_workforce_handoff', 'list_missions', 'list_transactions', 'prepare_workforce_handoff', 'preview_matching'].sort());
     for (const name of ['create_mission', 'approve_result', 'cancel_mission']) {
       expect(Object.keys(tools.find((t) => t.name === name)!.inputSchema.properties ?? {}), name).toContain('confirm');
     }

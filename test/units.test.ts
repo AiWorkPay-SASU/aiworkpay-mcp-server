@@ -85,6 +85,21 @@ describe('mission input', () => {
     expect(toCreateRequest(input)).toMatchObject({ currency: 'EUR', priority: 'HIGH', paymentMode: 'checkout', budget: 15 });
   });
 
+  it('sends order requirements only when set, so older requests keep the same idempotency key', () => {
+    const plain = toCreateRequest(input);
+    expect(plain).not.toHaveProperty('requirements');
+    expect(plain).not.toHaveProperty('category');
+    const withReq = toCreateRequest({
+      ...input,
+      category: 'app_testing',
+      requirements: { devices: [{ kind: 'smartphone', brand: 'Samsung', model: 'Galaxy A14', os: 'android', minOsVersion: '15' }] },
+      acceptance_criteria: [{ id: 'shots', description: '3 captures du parcours de connexion' }],
+    });
+    expect(withReq).toMatchObject({ category: 'app_testing', acceptanceCriteria: [{ id: 'shots' }] });
+    expect((withReq.requirements as { devices: unknown[] }).devices).toHaveLength(1);
+    expect(idempotencyKeyFor(input, plain)).not.toBe(idempotencyKeyFor(input, withReq));
+  });
+
   it('derives a stable, valid idempotency key', () => {
     const request = toCreateRequest(input);
     const key = idempotencyKeyFor(input, request);

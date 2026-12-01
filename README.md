@@ -26,6 +26,7 @@ Architecture et choix détaillés : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
 | `get_mission_result` | Compte rendu, données structurées et liste des preuves livrés par le Payworker. |
 | `get_account` | Votre propre compte : permissions de la clé, plafonds, budget dépensé et restant ce mois-ci, payé / remboursé, missions par statut, et **`effective_max_budget`** (la plus grande mission que vous pouvez créer maintenant : le plus bas des plafonds applicables). À consulter avant une commande importante. |
 | `list_transactions` | Vos paiements, du plus récent au plus ancien : montant, devise, mission, et `refunded` (la mission a été annulée, donc remboursée). Filtrable par `mission_id`. |
+| `preview_matching` | Avant de commander : combien de Payworkers peuvent prendre la commande maintenant (disponibles, compatibles, exacts), les meilleurs scores de compatibilité et les principales raisons d'exclusion. Aucun nom, rien n'est créé ni facturé. |
 | `get_proof_file` | Lit un fichier de preuve envoyé par le Payworker : les photos reviennent comme **images** que l'agent peut regarder, les PDF comme documents intégrés (15 Mo au maximum). Chaque preuve indique son analyse antivirus (`virus_scan: clean`, ou `not_scanned` avec un avertissement si l'analyse était désactivée côté AIWorkPay). |
 | `approve_result` | Accepte le résultat livré : paie le Payworker (90 %). Aperçu puis `confirm`. Irréversible. |
 | `request_changes` | Renvoie le résultat au Payworker avec un commentaire (3 fois au maximum). Aucun mouvement d'argent. |
