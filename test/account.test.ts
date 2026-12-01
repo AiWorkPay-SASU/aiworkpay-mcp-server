@@ -36,6 +36,19 @@ describe('account and transactions tools', () => {
   });
   afterEach(async () => client.close());
 
+  it('preview_matching returns counts, scores and exclusion reasons, never an identity', async () => {
+    const { structuredContent: p, isError } = await call('preview_matching', {
+      budget: 40,
+      category: 'app_testing',
+      requirements: { devices: [{ kind: 'smartphone', brand: 'Samsung', model: 'Galaxy A14', os: 'android', minOsVersion: '15' }] },
+    });
+    expect(isError).toBeFalsy();
+    expect(p).toMatchObject({ available: 3, compatible: 1, exact: 1, topScores: [72] });
+    expect(JSON.stringify(p)).not.toMatch(/userId|email/);
+    const bad = await call('preview_matching', { budget: 40, requirements: { devices: [{ os: 'symbian' }] } });
+    expect(bad.isError).toBe(true);
+  });
+
   it('lists both tools as read-only', async () => {
     const tools = (await client.listTools()).tools;
     for (const name of ['get_account', 'list_transactions']) {

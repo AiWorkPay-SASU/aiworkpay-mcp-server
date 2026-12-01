@@ -5,7 +5,7 @@
   "transactions.json": "190f1119fbd6b1fb343bf112ee6cde458aaa88e1b02dcb69c5f3f8fd89853aac",
   "error.not_found.json": "d43029576872c1ceb2a6ef977d469b7d6e744f1f50fc471cd602a6bbd1b95096",
   "error.rate_limited.json": "418ba9e8402dce2a32d977f45130b4906fdd7228c2a1c8e141799b9a41cfa3ce",
-  "webhook.mission.assigned.json": "9e8a2df23d6c64a53dcbd079734fb91b50e61defe9b93fc7f3b8c2652aeb6ce9",
-  "webhook.mission.delivered.json": "7a80cf0857d4824f434735974ed93a70b04c5e23e8c823a135df5ef499185f7b",
-  "webhook.mission.canceled.json": "6e47bde32679ba019c976ee0cb57b618222578b17d228ce336baf927e2d81b30"
+  "webhook.mission.assigned.json": "68c98a865a122a99e0109e503c31d74257f8b5a33e10e0ad97bb12d85823dd6b",
+  "webhook.mission.delivered.json": "3acfee5bb9815f122c2c39c95625df74c3fdbcca4e0e96d313821c8891b46e51",
+  "webhook.mission.canceled.json": "f9c3ad4dd335bbf17612ed50668ffdf08323a0018819c33b48eff62b4fbeb2d4"
 }

@@ -32,6 +32,9 @@ export interface MissionInput {
   deadline: string;
   priority: 'low' | 'medium' | 'high';
   client_reference?: string;
+  category?: string;
+  requirements?: Record<string, unknown>;
+  acceptance_criteria?: { id: string; description: string; check?: string }[];
 }
 
 /**
@@ -75,6 +78,9 @@ export function toCreateRequest(input: MissionInput): CreateMissionRequest {
     deadline: input.deadline,
     priority: input.priority.toUpperCase() as Priority,
     paymentMode: 'checkout',
+    ...(input.category ? { category: input.category } : {}),
+    ...(input.requirements ? { requirements: input.requirements } : {}),
+    ...(input.acceptance_criteria?.length ? { acceptanceCriteria: input.acceptance_criteria } : {}),
   };
 }
 

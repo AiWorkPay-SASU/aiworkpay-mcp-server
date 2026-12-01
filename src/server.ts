@@ -7,6 +7,7 @@ import { registerReadTools } from './tools/readMissions.js';
 import { registerWorkforceTools } from './tools/workforce.js';
 import { registerReviewTools } from './tools/reviewMissions.js';
 import { registerAccountTools } from './tools/accountTools.js';
+import { registerPreviewMatching } from './tools/previewMatching.js';
 
 export const SERVER_NAME = 'aiworkpay';
 export const SERVER_VERSION = '0.7.0';
@@ -46,6 +47,7 @@ export function createServer({ config, apiKey, client, limiter }: ServerDeps): M
   registerWorkforceTools(server, { client: api, config });
   registerReviewTools(server, { client: api, config });
   registerAccountTools(server, { client: api, config, limiter: creationLimiter });
+  registerPreviewMatching(server, { client: api });
 
   return server;
 }

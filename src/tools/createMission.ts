@@ -8,6 +8,7 @@ import { log } from '../log.js';
 import type { CreationLimiter } from '../safety/creationLimiter.js';
 import { assertSpendAllowed, GuardError } from '../safety/spendGuard.js';
 import { ok, runTool } from './result.js';
+import { acceptanceCriteriaSchema, categorySchema, requirementsSchema } from '../domain/orderRequirements.js';
 
 export const createMissionInputSchema = {
   type: z.enum(MISSION_TYPES).describe('Kind of task delegated to a human.'),
@@ -49,6 +50,19 @@ export const createMissionInputSchema = {
       'Your own identifier for this mission (e.g. "verify-shop-42"). Calling again with the same reference never creates a second mission. ' +
         'Without it, an identical request is also deduplicated: set distinct references to order the same task twice on purpose.'
     ),
+  category: categorySchema
+    .optional()
+    .describe('Mission category, e.g. app_testing, website_testing, translation, expert_review, document_verification, onsite_inspection, photo_capture, data_labeling, phone_call, other.'),
+  requirements: requirementsSchema
+    .optional()
+    .describe(
+      'What the Payworker must have (aiworkpay.order.v1): skills, languages, devices (brand, model, os, minOsVersion), software, ' +
+        'location (remote | country | onsite with radius), proofFormats, dispatch options. Hard requirements exclude non-matching Payworkers; ' +
+        'only matching ones receive the order. Call preview_matching first to see how many can take it.'
+    ),
+  acceptance_criteria: acceptanceCriteriaSchema
+    .optional()
+    .describe('Your validation conditions, shown to the Payworker before accepting, e.g. [{"id":"shots","description":"3 screenshots of the login flow"}].'),
   confirm: z
     .boolean()
     .default(false)
